@@ -1,0 +1,17 @@
+name: Build macOS installer
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build plug-ins and installer
+        run: ./scripts/build_mac.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GP1kNinety-Installer
+          path: build-mac/GP1kNinety-Installer.pkg
